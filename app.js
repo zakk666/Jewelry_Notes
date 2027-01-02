@@ -1,5 +1,8 @@
 'use strict'
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+// Static hosts (including GitHub Pages and custom domains) are read-only.
+const localApp=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+if(localApp)$$('[data-local]').forEach(el=>el.hidden=false)
 const paths={search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2Z',menu:'M3 5h18M3 12h18M3 19h18',down:'M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5',edit:'M4 15 17 2l5 5L9 20l-6 1ZM14 5l5 5',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',image:'M3 3h18v18H3ZM3 17l6-6 5 5 3-3 4 4M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',pages:'M7 3h10l4 4v11H7ZM3 7v15h14M11 10h6m-6 4h6',check:'M4 12l5 5L20 5'}
 function icon(n){return '<i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg></i>'}
 $$('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
@@ -21,7 +24,7 @@ for(const original of assets.filter(a=>/-p\d+-\d+\.jpg$/.test(a))){
 }
 // The launcher chooses a fresh port each time. Cookies persist across ports.
 let artMode='original'
-try{if(document.cookie.split('; ').includes('benchArt=refined'))artMode='refined'}catch{}
+try{if(localApp&&document.cookie.split('; ').includes('benchArt=refined'))artMode='refined'}catch{}
 function artSrc(src){return figures.get(src)?.[artMode]||src}
 function artAttrs(src){
  return 'src="'+artSrc(src)+'"'+(figures.has(src)?' data-figure="'+src+'"':'')
@@ -40,13 +43,14 @@ function syncMode(){
  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===artMode))
 }
 function setMode(mode){
+ if(!localApp)return
  artMode=mode
  try{document.cookie='benchArt='+mode+'; Max-Age=31536000; Path=/; SameSite=Strict'}catch{}
  syncMode()
  $$('img[data-figure]').forEach(img=>img.src=artSrc(img.dataset.figure))
  if($('#viewer').open)showPhoto()
 }
-$$('.artMode').forEach(group=>{
+if(localApp)$$('.artMode').forEach(group=>{
  group.innerHTML='<button data-mode="original">Original sketch</button><button data-mode="refined">Refined illustration</button>'
  group.querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
 })
@@ -69,6 +73,7 @@ function schedule(){
  timer=setTimeout(save,300)
 }
 async function save(){
+ if(!localApp)return
  clearTimeout(timer)
  if(saving)return
  if(!dirty()){
@@ -144,12 +149,12 @@ function render(){
  const {body,title,pics,pages}=parts(week)
  document.title=title+' · Bench Notes'
  $('#crumb').innerHTML='<b>New Approach</b><span>/</span>Week '+week
- $('#edit').innerHTML=icon('edit')+'Edit notes'
- if(!failed&&!saving&&!dirty())$('#save').textContent=''
+ if(localApp)$('#edit').innerHTML=icon('edit')+'Edit notes'
+ if(localApp&&!failed&&!saving&&!dirty())$('#save').textContent=''
  $('#hero').innerHTML='<div><div class="eyebrow">Week '+String(week).padStart(2,'0')+'</div><h1>'+esc(title)+'</h1><p>'+pics.length+' illustration'+(pics.length===1?'':'s')+' &nbsp; · &nbsp; '+pages.length+' handwritten page'+(pages.length===1?'':'s')+'</p></div>'+(week===2?'<button class="heroArt" data-image="images/w2-clay.png" aria-label="Enlarge clay support illustration"><img '+artAttrs('images/w2-clay.png')+' alt="Clay support"></button>':'')
  $('#tabs').innerHTML=['Notes','Illustrations','Handwritten pages'].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===tab)+'" class="'+(i===tab?'selected':'')+'">'+icon(['book','image','pages'][i])+s+'</button>').join('')
  const c=$('#content')
- $('#artNote').hidden=tab===2 || !pics.length
+ if(localApp)$('#artNote').hidden=tab===2 || !pics.length
  if(tab){
   const a=tab===1?pics:pages
   c.innerHTML='<div class="grid '+(tab===2?'pages':'')+'">'+(a.map(p=>'<button class="tile" data-image="'+p.src+'"><img loading="lazy" '+artAttrs(p.src)+' alt="">'+esc(p.alt)+'</button>').join('')||'No illustrations in this note.')+'</div>'
@@ -183,9 +188,9 @@ function view(src,exact=false){
  showPhoto(exact?src:null);$('#viewer').showModal()
 }
 function showPhoto(exact){
- const p=list[pos],src=exact||artSrc(p.src)
+ const p=list[pos],src=localApp&&exact?exact:artSrc(p.src)
  $('#photo img').src=src;$('#photo img').alt=p.alt;$('#caption').textContent=p.alt
- $('#viewer .artMode').hidden=!figures.has(src)
+ if(localApp)$('#viewer .artMode').hidden=!figures.has(src)
  $$('#viewer [data-mode]').forEach(b=>b.setAttribute('aria-pressed',figures.get(src)?.[b.dataset.mode]===src))
  $('#prev').disabled=pos===0;$('#next').disabled=pos===list.length-1
  $('#photo').className='';$('#photo').scrollTo(0,0);$('#zoom').textContent='Zoom'
@@ -205,7 +210,7 @@ function finish(){
  editing=false;$('#reader').hidden=false;$('#writer').hidden=true;render()
  comparison.restore(position)
 }
-$('#edit').onclick=()=>{
+if(localApp)$('#edit').onclick=()=>{
  if(editing){finish();scrollTo(0,0);return}
  const position=comparison.position()
  comparison.detach()
@@ -237,8 +242,9 @@ $$('[data-md]').forEach(b=>b.onclick=()=>{
  const mid=ed.value.slice(a,z)||'Text'
  ed.setRangeText(s+mid+(s.endsWith(' ')?'':s),a,z);ed.focus();ed.setSelectionRange(a+s.length,a+s.length+mid.length);ed.oninput()
 })
-$('#export').onclick=$('#backup').onclick=()=>{document.body.classList.remove('open');$('#files').showModal()}
+if(localApp)$('#export').onclick=$('#backup').onclick=()=>{document.body.classList.remove('open');$('#files').showModal()}
 function download(name,s){
+ if(!localApp && location.protocol!=='file:')return
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 $('#md').onclick=()=>download('Week-'+week+'.md',docs[week])
@@ -269,22 +275,28 @@ document.addEventListener('click',e=>{
 window.onkeydown=e=>{
  if(docs.length!==13)return
  if($('#viewer').open){if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click();return}
- if($('#files').open||$('#todos').open)return
- if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}
+ if($('#files')?.open||$('#todos').open)return
+ if(localApp&&(e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}
  if(e.key==='/'&&!['TEXTAREA','INPUT'].includes(e.target.tagName)){e.preventDefault();document.body.classList.add('open');$('#q').focus()}
  if(e.key==='Escape')document.body.classList.remove('open')
 }
 async function loadWeeks(){
  const status=$('#startup')
  let old
- try{old=JSON.parse(localStorage.getItem('bench.notes.v1'))}catch{}
+ if(localApp||location.protocol==='file:'){
+  try{old=JSON.parse(localStorage.getItem('bench.notes.v1'))}catch{}
+ }
  if(valid(old)&&old.some((s,i)=>s!==source[i])){
   const button=document.createElement('button')
   button.textContent='Download previous browser edits (.json)'
   button.onclick=()=>download('Bench-Notes-browser.json',JSON.stringify({version:1,weeks:old}))
   status.append(button)
  }
- if(location.protocol==='file:')return
+ if(location.protocol==='file:'){
+  status.querySelector('p').hidden=true
+  $('#fileHelp').hidden=false
+  return
+ }
  try{
   const weeks=await Promise.all(labels.slice(1).map(async (_,i)=>{
    const name='Week-'+(i+1)+'.md'
@@ -295,7 +307,9 @@ async function loadWeeks(){
   docs.push(...weeks)
   disk.push(...weeks)
  }catch(err){
-  status.querySelector('p').textContent='Could not load notes. Check the Markdown files and reopen Open Bench Notes.command. '+err.message
+  status.querySelector('p').textContent=localApp
+   ? 'Could not load notes. Check the Markdown files and reopen Open Bench Notes.command. '+err.message
+   : 'Could not load the course notes. Please refresh the page to try again.'
   return
  }
  if(status.querySelector('button'))$('#files').append(status.querySelector('button'))
@@ -590,6 +604,7 @@ function makeComparison(){
 const todoCache=new Map()
 const todoMarker=/^(\s*(?:[-+*]|\d+[.)])\s+\[)([ xX])\](?=\s|$)/
 function todoBox(task){
+ if(!localApp)return '<span class="todoStatus" data-task="'+task.id+'" role="img" aria-label="'+(task.done?'Completed':'Open')+'">'+(task.done?'✓':'○')+'</span>'
  return '<input type="checkbox" class="todoBox" data-task="'+task.id+'" aria-label="'+esc(task.title)+'"'+(task.done?' checked':'')+'>'
 }
 md.core.ruler.before('inline','todos',state=>{
@@ -659,7 +674,7 @@ $('#todoList').onclick=e=>{
  box?.focus({preventScroll:true})
  box?.scrollIntoView({block:'center'})
 }
-document.addEventListener('change',e=>{
+if(localApp)document.addEventListener('change',e=>{
  const box=e.target,id=box.dataset.task
  if(!id)return
  const [n,line]=id.split('-').map(Number)
@@ -697,4 +712,5 @@ $('#addTodo').onclick=()=>{
 
 md.core.ruler.after("inline","scan_positions",markScans)
 const comparison=makeComparison()
+if(!localApp)$$('[data-local],#writer,#files,.artMode,#artNote').forEach(el=>el.remove())
 loadWeeks()

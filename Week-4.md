@@ -8,11 +8,31 @@
 
 Herringbone chain is listed without instructions.
 
-## Day 2 — Princess cut
+- [ ] Add additional chain repair instructions.
+
+Solder chain to setting
+- Determine and mark the soldering location on the setting.
+- Mark the spot on the setting’s sidewall where the center of the chain will be soldered.
+- White-out the chain above the very end of the tip to prevent excess solder flow and freeze more chain links than necessary.
+- Flow solder onto the setting at location.
+- Free hand sweat solder the chain.
+- Pickle and remove the whiteout
+
+## Day 2 — Pendent Side Stones and  Princess cut
 
 Motor polishing and the prong pusher are listed as separate topics without instructions.
 
-### Size and cut the head
+### Pendent Side Stone
+- Clean and polish setting
+- Secure setting into thermal-loc
+- Mark the desired final diameter of each pilot hole.
+- Open to size with bud bur
+- Undercut seat with bud bur
+- Fit stone in
+- Make a notched prong pusher
+- Tighten prongs
+
+### Princess cut - Size and cut the head
 
 1. Match the head size to the stone’s diagonal. Avoid spreading an undersized head. Adjust the corners to land halfway through the prong thickness.
 2. Straighten the prongs. Sink a **0.6 mm ball bur** fully and cut about **1.2 mm** with an onglette.

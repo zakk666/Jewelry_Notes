@@ -4,7 +4,9 @@ Bench Notes brings together 12 weeks of jewellery-making notes, from sawing and 
 
 **[Browse all 12 weeks](Index.md)** · [Start with Week 1](Week-1.md) · [View the scans and illustrations](images/)
 
-## Run the app
+The GitHub Pages site is read-only and shows only the original sketches. You can browse, search, compare scans and view todos. Run the app locally to switch to refined illustrations, edit notes, check off tasks, export files or restore a backup.
+
+## Run the app locally
 
 You need Python 3.8 or newer and a modern browser. The app uses the Python standard library and includes its Markdown renderer. No package installation or build step is needed.
 

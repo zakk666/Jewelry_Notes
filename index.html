@@ -8,12 +8,12 @@
 <button id="allTodos" aria-haspopup="dialog"><i data-i="check"></i>All todos <span id="todoCount"></span></button>
 <div class="eyebrow" id="navTitle">Course weeks</div>
 <nav></nav>
-<button id="backup"><i data-i="folder"></i>Backup & restore</button>
+<button id="backup" data-local hidden><i data-i="folder"></i>Backup & restore</button>
 </aside>
 <div id="shade"></div>
 <main>
-<div id="startup" style="padding:2rem"><h2>Bench Notes</h2><p>Double-click <b>Open Bench Notes.command</b> in the Bench-Notes folder to read and edit your Markdown files. To bring over previous browser edits, download them here first, then use Backup &amp; restore in the new window.</p></div>
-<div id="workspace" inert><header><button id="menu" aria-label="Toggle navigation"><i data-i="menu"></i></button><div id="crumb"></div><div class="artMode" role="group" aria-label="Illustrations for all weeks"></div><span id="save" role="status"></span><button id="compare" aria-pressed="false" aria-controls="scans" title="Compare with handwritten notes"><i data-i="pages"></i>Compare</button><button id="export"><i data-i="down"></i><span>Export</span></button><button id="edit" class="primary"></button></header>
+<div id="startup" style="padding:2rem"><h2>Bench Notes</h2><p>Loading notes…</p><p id="fileHelp" hidden>Double-click <b>Open Bench Notes.command</b> in the Bench-Notes folder to read and edit your Markdown files. To bring over previous browser edits, download them here first, then use Backup &amp; restore in the new window.</p></div>
+<div id="workspace" inert><header><button id="menu" aria-label="Toggle navigation"><i data-i="menu"></i></button><div id="crumb"></div><div class="artMode" role="group" aria-label="Illustrations for all weeks"></div><span id="save" data-local hidden role="status"></span><button id="compare" aria-pressed="false" aria-controls="scans" title="Compare with handwritten notes"><i data-i="pages"></i>Compare</button><button id="export" data-local hidden><i data-i="down"></i><span>Export</span></button><button id="edit" data-local hidden class="primary"></button></header>
 <div id="paper">
 <div id="reader"><div id="hero"></div><div id="tabs"></div>
 <p id="artNote">Refined illustrations are drawn without a fixed scale. Check the originals for dimensions and depth marks.</p>
@@ -28,7 +28,7 @@
 <h2 id="todoTitle">All todos</h2>
 <div class="todoBar"><span id="todoSummary" role="status"></span><label><input id="openOnly" type="checkbox"> Hide completed</label></div>
 <div id="todoList"></div>
-<p class="todoHint">In Edit notes, select a line and click Todo, or type <code>- [ ] Your task</code>.</p>
+<p class="todoHint" data-local hidden>In Edit notes, select a line and click Todo, or type <code>- [ ] Your task</code>.</p>
 </dialog>
 <dialog id="viewer"><div class="vbar"><span id="caption"></span><div class="artMode" role="group" aria-label="Illustrations for all weeks"></div><button id="prev" aria-label="Previous image">‹</button><button id="next" aria-label="Next image">›</button><button id="zoom">Zoom</button><button data-close aria-label="Close image">×</button></div><div id="photo"><img alt=""></div></dialog>
 <dialog id="files"><button class="x" data-close aria-label="Close">×</button><h2>Keep a copy</h2><p>Edits save to Week-1.md through Week-12.md in the Bench-Notes folder. A backup includes all twelve weeks of text and references to the original images.</p>

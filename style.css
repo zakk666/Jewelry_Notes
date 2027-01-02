@@ -164,6 +164,8 @@ article img[data-figure]{width:min(100%,540px);aspect-ratio:3/2;object-fit:conta
 .todoBar,.todoBar label,.todoRow{display:flex;align-items:center;gap:10px}
 .todoBar{justify-content:space-between;flex-wrap:wrap;font-size:.89rem;color:var(--meta)}
 .todoBar label,.todoBox{cursor:pointer}
+.todoStatus{display:inline-block;color:var(--sea);width:17px;text-align:center;flex-shrink:0}
+.todoItem .todoStatus{position:absolute;left:-1.23em}
 input[type=checkbox]{width:17px;height:17px;flex-shrink:0;accent-color:var(--sea);padding:0;margin:0;outline-offset:3px;vertical-align:middle}
 input[type=checkbox]:focus-visible{outline:2px solid #48b49c}
 #todoList h3{font:600 .92rem/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sea);margin:24px 0 5px}
